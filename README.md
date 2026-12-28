@@ -56,7 +56,8 @@ Password fields are blacked out in window pictures. Windows of the password mana
 
 - The list of risky words is English. On a Windows in another language, the card asks before every named button instead. A foreign page on an English Windows isn't covered.
 - It doesn't notice a risky button that has no name, such as some icons.
-- It can't use Windows Settings, programs that run as administrator, or the password managers it knows.
+- It can't use programs that run as administrator, or the password managers it knows.
+- It can't open Windows Settings, but it can use a Settings window that is already open.
 - It works best with apps that name their buttons for screen readers. Games and drawing areas need coordinates from a picture, which is less exact.
 - It is careful, not fast. A calculation takes about 10 seconds.
 

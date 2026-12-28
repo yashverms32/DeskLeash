@@ -20,7 +20,7 @@ The most useful reports show a way to:
 - **It asks.** Terminals, drags in File Explorer and buttons with risky words need your click. Clicks made by software don't count.
 - **It checks.** A step runs only in the window it was planned for. If the window, program or control changes, the plan stops.
 - **Passwords are left out.** Password fields are blacked out, and a picture is refused when the search for them can't finish, unless Claude asks for an unchecked window picture. Windows of known password managers aren't read.
-- **Some programs are blocked**, such as Registry Editor, Task Manager and Windows Settings.
+- **Plans can't open some programs**, such as Registry Editor, Task Manager and Windows Settings. If one is already open, this block doesn't apply.
 
 ## What it can't protect you from
 
