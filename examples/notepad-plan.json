@@ -1,0 +1,13 @@
+{
+  "app": "notepad.exe",
+  "steps": [
+    { "do": "key", "chord": "ctrl+n" },
+    { "do": "wait", "for": { "role": "Document" } },
+    { "do": "expect", "for": { "role": "Document" }, "enabled": true, "text_equals": "" },
+    { "do": "type", "text": "Meeting notes\nReview the agenda" },
+    { "do": "expect", "for": { "role": "Document" }, "text_contains": "Review the agenda" },
+    { "do": "key", "chord": "alt+f" },
+    { "do": "wait", "for": { "role": "MenuItem", "name": "New tab" } },
+    { "do": "key", "chord": "esc" }
+  ]
+}

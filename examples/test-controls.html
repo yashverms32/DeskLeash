@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>DeskLeash practice controls</title>
+<style>
+  body { font: 18px system-ui; max-width: 640px; margin: 40px auto; }
+  label { display: block; margin: 20px 0 6px; }
+  input, select { font: inherit; width: 300px; }
+  #box { width: 90px; height: 60px; background: #2a6; position: absolute; left: 0; top: 0; cursor: grab; }
+  #area { position: relative; height: 160px; border: 2px dashed #888; margin-top: 24px; }
+</style>
+<h1>Practice controls</h1>
+<label for="volume">Practice volume</label>
+<input id="volume" type="range" min="0" max="100" value="10">
+<label for="fruit">Practice fruit</label>
+<select id="fruit"><option>Apple<option>Banana<option>Cherry<option>Mango</select>
+<label for="note">Practice note</label>
+<input id="note" value="old text">
+<div id="area"><div id="box" aria-label="Green box"></div></div>
+<p id="state" role="status">Box at 0</p>
+<script>
+  // Shows that the page was told, not only that the list shows another item.
+  document.getElementById("fruit").onchange = (e) => {
+    document.getElementById("state").textContent = `Chose ${e.target.value}`;
+  };
+  // Moves the box with the pointer, to test a drag that a page handles itself.
+  const box = document.getElementById("box");
+  let grip = null;
+  box.onpointerdown = (e) => { grip = e.clientX - box.offsetLeft; box.setPointerCapture(e.pointerId); };
+  box.onpointermove = (e) => { if (grip !== null) box.style.left = `${e.clientX - grip}px`; };
+  box.onpointerup = () => { grip = null; document.getElementById("state").textContent = `Box at ${box.offsetLeft}`; };
+</script>
+</html>

@@ -1,0 +1,30 @@
+{
+  "manifest_version": "0.3",
+  "name": "deskleash",
+  "display_name": "DeskLeash",
+  "version": "set by tools/package.py",
+  "description": "Lets Claude work in your Windows apps while you watch, approve and stop it.",
+  "long_description": "Claude writes a short plan and DeskLeash runs it on your PC, checking each step. A card shows what it is doing, asks before steps it recognizes as risky, and stops when you press Esc. Pictures and text from the windows it uses become part of your chat with Claude.",
+  "author": { "name": "Yash Verma", "url": "https://github.com/yashverms32" },
+  "repository": { "type": "git", "url": "https://github.com/yashverms32/DeskLeash.git" },
+  "homepage": "https://github.com/yashverms32/DeskLeash",
+  "support": "https://github.com/yashverms32/DeskLeash/issues",
+  "icon": "icon.png",
+  "license": "MIT",
+  "keywords": ["windows", "desktop", "automation"],
+  "server": {
+    "type": "binary",
+    "entry_point": "server/deskleash.exe",
+    "mcp_config": {
+      "command": "${__dirname}/server/deskleash.exe",
+      "args": ["mcp"],
+      "env": {}
+    }
+  },
+  "tools": [
+    { "name": "look", "description": "Read or photograph one window" },
+    { "name": "run_plan", "description": "Run a short plan of clicks, typing and checks" },
+    { "name": "status", "description": "Say what DeskLeash is doing" }
+  ],
+  "compatibility": { "platforms": ["win32"] }
+}

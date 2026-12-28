@@ -1,0 +1,46 @@
+{
+  "app": "notepad.exe",
+  "steps": [
+    {
+      "do": "key",
+      "chord": "ctrl+n"
+    },
+    {
+      "do": "wait",
+      "for": {
+        "role": "Document"
+      }
+    },
+    {
+      "do": "expect",
+      "for": {
+        "role": "Document"
+      },
+      "enabled": true,
+      "text_equals": ""
+    },
+    {
+      "do": "type",
+      "method": "auto",
+      "text": "FIELD NOTES | Saturday, 07:30\nAt the café by the station, we counted 3 bicycles and one sleepy cat. 😺 The sky was clear enough to see the water tower from the bridge.\n01. Lower bridge - A red canoe drifted under the arch. The paddler waved twice before vanishing around the first bend.\n02. Towpath - The old stone markers still show the distance to town. We found number 14 behind a clump of reeds.\n03. Mill pond - Two swans left a perfect V across the surface. The old wheel no longer turns, even after the rain.\n04. Market square - A baker set out warm rolls just as the clock struck nine. A paper bag made a fine hand warmer.\n05. Lighthouse - The steps were steep and narrow. From the top we could see both ends of the bay and a green buoy.\n06. North meadow - Watch for a fork near the fence. The path to the right leads to a bench under a wide oak.\n07. Pine grove - We paused to listen. It took a full minute to hear the tiny stream below the trail through the trees.\n08. Signal box - Three trains passed while we ate lunch. The last one had a blue engine and exactly 12 freight cars.\n09. Quarry - Bright white rocks lined the trail. A small lizard sat on the warmest one and watched our shadows.\n10. Orchard - A handwritten sign offered apples at 50 cents each. We shared one and kept another for the ride.\n11. Canal lock - The gate creaked open and the water lifted a narrow boat. It took 6 minutes from start to finish.\n12. Library - The reading room had tall windows. An atlas from 1920 showed the river before the dam was built.\n13. Ferry landing - Only the ticket office remains. Swallows have built a nest in the gap above the shutter.\n14. Footbridge - Each plank hummed at a different pitch. We crossed in single file to keep the rhythm.\n15. Tea shop - A pot for two cost $4. We split a square of lemon cake and traced our route on the map.\n16. Water tower - The view from below was just as good. A kestrel circled the tank and flew out over the fields.\n17. Last mile - We followed the sound of a distant whistle. The shortcut past the school saved 10 minutes.\n18. Station - We arrived with 8 minutes to spare. The same cat was still asleep beside the bicycle rack.\nThe last train left at 17:42."
+    },
+    {
+      "do": "expect",
+      "for": {
+        "role": "Document"
+      },
+      "text_contains": "The last train left at 17:42."
+    },
+    {
+      "do": "type",
+      "text": " We made it home before sunset."
+    },
+    {
+      "do": "expect",
+      "for": {
+        "role": "Document"
+      },
+      "text_contains": "The last train left at 17:42. We made it home before sunset."
+    }
+  ]
+}

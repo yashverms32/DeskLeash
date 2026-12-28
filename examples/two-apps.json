@@ -1,0 +1,15 @@
+{
+  "apps": ["notepad.exe", "CalculatorApp.exe"],
+  "steps": [
+    { "do": "open", "app": "notepad.exe" },
+    { "do": "key", "chord": "ctrl+t" },
+    { "do": "wait", "for": { "role": "Document" } },
+    { "do": "expect", "for": { "role": "Document" }, "enabled": true, "text_equals": "" },
+    { "do": "type", "text": "A round trip through Calculator" },
+    { "do": "screenshot" },
+    { "do": "open", "app": "CalculatorApp.exe" },
+    { "do": "wait", "for": { "id": "num1Button" } },
+    { "do": "open", "app": "notepad.exe" },
+    { "do": "expect", "for": { "role": "Document" }, "text_contains": "A round trip through Calculator" }
+  ]
+}

@@ -1,0 +1,30 @@
+name: Something went wrong
+description: Report a bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This page is public. Leave out names, addresses, passwords and private text, also in pictures.
+        Found a way around the approval card, the password protection or Esc? Report it privately from the Security tab instead.
+  - type: input
+    id: version
+    attributes:
+      label: DeskLeash version
+      description: Ask Claude to "check the DeskLeash status". The answer has the version.
+    validations: { required: true }
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and language
+      placeholder: Windows 11 25H2, English
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you ask for, and what happened?
+      description: Name the app. Copy the reason that DeskLeash gave for stopping, if there was one.
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should have happened?

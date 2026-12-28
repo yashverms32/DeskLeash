@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="panel.css">
+  <script defer src="panel.js"></script>
+  <title>DeskLeash</title>
+</head>
+<body>
+  <main id="card" hidden>
+    <nav aria-label="Plans"></nav>
+    <header><i></i><h1></h1><span id="count"></span></header>
+    <ol></ol>
+    <p id="note" role="status" hidden></p>
+    <footer></footer>
+  </main>
+  <main id="pointer" hidden>
+    <svg width="31" height="36" viewBox="0 0 31 36" aria-hidden="true">
+      <path d="M2 4Q1 1 4 2L28 17Q31 19 27 20L17 21L12 32Q10 35 9 31Z"
+        fill="#4d8dff" stroke="white" stroke-width="2.2" stroke-linejoin="round"/>
+    </svg>
+    <span></span>
+  </main>
+  <main id="notice" hidden role="status"></main>
+  <main id="history" hidden></main>
+</body>
+</html>

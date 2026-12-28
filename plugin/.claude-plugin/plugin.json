@@ -1,0 +1,8 @@
+{
+  "name": "deskleash",
+  "version": "0.4.0",
+  "description": "Lets Claude read and control Windows apps through DeskLeash (look, run_plan, status), with an approval card and Esc to stop.",
+  "author": { "name": "Yash Verma" },
+  "license": "MIT",
+  "keywords": ["deskleash", "desktop-control", "mcp"]
+}

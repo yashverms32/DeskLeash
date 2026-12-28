@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Practice login</title>
+<style>
+  body { font: 18px "Segoe UI", sans-serif; max-width: 420px; margin: 80px auto; line-height: 1.5 }
+  input, button { font: inherit; padding: 8px; margin: 6px 0; width: 100%; box-sizing: border-box }
+</style>
+<!-- For trying the sign_in step. Nothing typed here is sent or saved.
+     Serve it with: python -m http.server 8123 --bind 127.0.0.1 -->
+<main id="out">
+  <h1>Practice login</h1>
+  <p>Use a made-up name and password. Nothing leaves this page.</p>
+  <form>
+    <label>Name <input id="name" autocomplete="off"></label>
+    <label>Password <input id="password" type="password" autocomplete="off"></label>
+    <button>Enter</button>
+  </form>
+  <button id="fill">Fill with Bitwarden (pretend)</button>
+  <p id="filled"></p>
+</main>
+<main id="in" hidden>
+  <h1>Welcome</h1>
+  <p id="status">Signed-in area</p>
+  <button id="count">Count</button>
+  <p id="total">0 presses</p>
+</main>
+<script>
+  const at = id => document.getElementById(id);
+  let presses = 0;
+  document.querySelector("form").onsubmit = event => {
+    event.preventDefault();
+    if (!at("name").value || !at("password").value) return;
+    at("password").value = "";
+    at("out").hidden = true;
+    at("in").hidden = false;
+  };
+  at("fill").onclick = () => { at("filled").textContent = "This must never appear" };
+  at("count").onclick = () => { at("total").textContent = ++presses + " presses" };
+</script>
+</html>
